@@ -3,6 +3,7 @@ import express from "express";
 // 1. Prepare the application/Подготавливаем приложение 
 // this created server object
 const app = express()
+const luckyNumber = Math.round(Math.random() * 20)
 
 // 2. Add endpoints/Добавляем эндпоинты
 // The order of endpoint matters/Порядок enpoints имеет значение
@@ -15,9 +16,18 @@ app.get("/", (req, res) => {
 // Second endpoint - "GET /chush"
 app.get("/chush", (req, res) => {
   console.log("GET /chush")
-  res.send("Welcome to /chush")
+ 
+  res.send(`luckyNumber: ${luckyNumber}`)
 })
 
+// Third endpoint - "GET /*splat" -- star, asterisk, wildcard
+/**
+ * Add `/*splat` at the very bottom so that it doesn't break other endpoints.
+ * Прописываем /*splat в самом низу, чтобы он не сломал другие enpoints
+ */
+app.get("/*splat", (req, res) => {
+  res.send("404: Resource not found")
+})
 
 
 // 3. Start application/Запуск приложения
