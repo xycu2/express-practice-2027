@@ -17,16 +17,27 @@ app.get("/", (req, res) => {
 app.get("/chush", (req, res) => {
   console.log("GET /chush")
  
-  res.send(`luckyNumber: ${luckyNumber}`)
+  res.send(`<h1>luckyNumber: ${luckyNumber}</h1>`)
 })
 
-// Third endpoint - "GET /*splat" -- star, asterisk, wildcard
+// Third endpoint "GET /pet"
+app.get("/pet", (req, res) => {
+  const pet = {
+    name: "Tuzik",
+    age: "???"
+  }
+  console.log(pet)
+  res.send(pet)
+})
+
+// Fallback endpoint - "GET /*splat" 
 /**
  * Add `/*splat` at the very bottom so that it doesn't break other endpoints.
  * Прописываем /*splat в самом низу, чтобы он не сломал другие enpoints
  */
 app.get("/*splat", (req, res) => {
   res.send("404: Resource not found")
+  // res.status(404).send("404: Resource not found");
 })
 
 
