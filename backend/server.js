@@ -1,4 +1,5 @@
 import express from "express";
+import axios from "axios";
 
 // 1. Prepare the application/Подготавливаем приложение
 // this created server object
@@ -8,17 +9,17 @@ const luckyNumber = Math.round(Math.random() * 20);
 // 2. Add endpoints/Добавляем эндпоинты
 // The order of endpoint matters/Порядок enpoints имеет значение
 // First endpoint - "GET /"
-app.get("/", async (req, res) => {
-  try {
-    const response = await fetch(
-      "https://jsonplaceholder.typicode.com/todos/1",
-    );
-    const json = await response.json();
+app.get("/", (req, res) => {
+  const promise = axios({
+    method: "get",
+    url: "https://jsonplaceholder.typicode.com/posts/1",
+  });
 
-    res.send(json);
-  } catch (error) {
-    res.status(500).send("Ошибка: не удалось получить данные с сервера");
-  }
+  promise.then(function (response) {
+    console.log("Response", response);
+  });
+
+  res.send("Hello World!");
 });
 
 // Second endpoint - "GET /chush"
