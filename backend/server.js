@@ -8,9 +8,17 @@ const luckyNumber = Math.round(Math.random() * 20);
 // 2. Add endpoints/Добавляем эндпоинты
 // The order of endpoint matters/Порядок enpoints имеет значение
 // First endpoint - "GET /"
-app.get("/", (req, res) => {
-  console.log("GET /");
-  res.send("Hello World!");
+app.get("/", async (req, res) => {
+  try {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/todos/1",
+    );
+    const json = await response.json();
+
+    res.send(json);
+  } catch (error) {
+    res.status(500).send("Ошибка: не удалось получить данные с сервера");
+  }
 });
 
 // Second endpoint - "GET /chush"
