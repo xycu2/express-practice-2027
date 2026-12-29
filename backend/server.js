@@ -10,16 +10,17 @@ const luckyNumber = Math.round(Math.random() * 20);
 // The order of endpoint matters/Порядок enpoints имеет значение
 // First endpoint - "GET /"
 app.get("/", (req, res) => {
-  const promise = axios({
+  axios({
     method: "get",
-    url: "https://jsonplaceholder.typicode.com/posts/1",
-  });
-
-  promise.then(function (response) {
-    console.log("Response", response);
-  });
-
-  res.send("Hello World!");
+    url: "https://google.com/fsdfsd.png",
+  })
+    .then(function (response) {
+      res.send("Hello RESPONSE!");
+    })
+    .catch(function (error) {
+      console.log("ERROR", error);
+      res.send("ERROR");
+    });
 });
 
 // Second endpoint - "GET /chush"
