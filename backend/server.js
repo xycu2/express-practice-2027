@@ -23,11 +23,12 @@ app.get("/", (req, res) => {
     });
 });
 
+// FileSystem / fs
+import { readFile } from "node:fs/promises";
+
 // Second endpoint - "GET /chush"
 app.get("/chush", (req, res) => {
-  console.log("GET /chush");
-
-  res.send(`<h1>luckyNumber: ${luckyNumber}</h1>`);
+  readFile("test.txt", "utf-8").then((stuff) => res.send({ data: stuff }));
 });
 
 // Third endpoint "GET /pet"
